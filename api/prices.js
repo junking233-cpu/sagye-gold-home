@@ -73,7 +73,7 @@ export default async function handler(req, res) {
         `  실버바(1kg): ${fmt(prices.buying.실버바_1kg)}\n\n` +
         `━━━━━━━━━━━━━━\n` +
         `※ 실제 매입가는 감정 후 결정됩니다.\n` +
-        `📞 상담: 010-8949-9683`;
+        `📞 상담: 010-8949-9681`;
 
       return res.status(200).json({
         version: '2.0',
@@ -126,7 +126,7 @@ export default async function handler(req, res) {
         `  999.9: ${fmt(prices.selling.실버바_9999)}\n\n` +
         `━━━━━━━━━━━━━━\n` +
         `※ 밀당없는 정찰제\n` +
-        `📞 상담: 010-8949-9683`;
+        `📞 상담: 010-8949-9681`;
 
       return res.status(200).json({
         version: '2.0',
@@ -163,7 +163,7 @@ export default async function handler(req, res) {
       `  매입: ${fmt(prices.base.실버바_팔때)}\n` +
       `  판매: ${fmt(prices.base.실버바_살때)}\n\n` +
       `━━━━━━━━━━━━━━\n` +
-      `📞 010-8949-9683\n` +
+      `📞 010-8949-9681\n` +
       `🌐 www.sagyegold.co.kr`;
 
     return res.status(200).json({
@@ -190,7 +190,7 @@ export default async function handler(req, res) {
               text:
                 '⚠️ 시세 정보를 불러오는데 문제가 있어요.\n\n' +
                 '📞 매장으로 전화 주시면 친절하게 안내해드립니다.\n' +
-                '010-8949-9683'
+                '010-8949-9681'
             }
           }
         ]
