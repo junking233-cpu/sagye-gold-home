@@ -220,5 +220,43 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 48px;display:fl
 </div>
 
 <script src="prices.js"></script>
+<!-- 🔴 방문자 수 세기 (장부 SQL 206 · 2026-11-27 · 장부 「홈페이지 방문자」 에서 봄) — 페이지를 열면 조회수 +1 · 이 휴대폰이 오늘 처음이면 방문자 +1 · 들어온 곳(네이버 · 인스타 · 당근 · 카톡 …)
+     손님 정보는 안 보냅니다 (홈페이지 이름 · 페이지 주소 · 들어온 곳 이름 · 오늘 처음인지 넷뿐) · 검색 로봇은 안 셈 · 못 보내도 화면은 그대로 -->
+<script>
+(function () {
+  try {
+    var SITE = "sagyejeol";
+    var ua = navigator.userAgent || "";
+    if (navigator.webdriver || /bot|crawl|spider|slurp|yeti|daum|preview|scrap|facebookexternalhit|headless|lighthouse/i.test(ua)) return;
+    var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), first = false;
+    try { if (localStorage.getItem("kh_visit_" + SITE) !== day) { localStorage.setItem("kh_visit_" + SITE, day); first = true; } } catch (e) { first = true; }
+    var ref = document.referrer || "", host = "";
+    try { host = ref ? new URL(ref).hostname.toLowerCase() : ""; } catch (e) {}
+    var m = /[?&]utm_source=([^&#]+)/i.exec(location.search), utm = m ? decodeURIComponent(m[1]).toLowerCase() : "";
+    var pick = function (s) {
+      if (/blog/.test(s)) return "blog";
+      if (/naver/.test(s)) return "naver";
+      if (/instagram/.test(s)) return "instagram";
+      if (/daangn|karrot/.test(s)) return "daangn";
+      if (/kakao/.test(s)) return "kakao";
+      if (/google/.test(s)) return "google";
+      if (/youtube|youtu\.be/.test(s)) return "youtube";
+      if (/facebook|fb\.com/.test(s)) return "facebook";
+      return "";
+    };
+    var src;
+    if (utm) src = pick(utm) || "etc";
+    else if (host && host === location.hostname.toLowerCase()) src = "inner";
+    else if (host) src = pick(host) || "etc";
+    else src = /KAKAOTALK/i.test(ua) ? "kakao" : /Instagram/i.test(ua) ? "instagram" : /NAVER\(inapp/i.test(ua) ? "naver" : /DaangnApp|Karrot/i.test(ua) ? "daangn" : "direct";
+    var KEY = "sb_publishable_vfQOB-gVznQAHNHswDy_jg_-CK6ATiZ";
+    fetch("https://odbwpyiavenrwfsjsppk.supabase.co/rest/v1/rpc/site_hit", {
+      method: "POST", keepalive: true,
+      headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_site: SITE, p_path: location.pathname, p_source: src, p_new: first })
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
