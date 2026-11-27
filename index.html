@@ -32,10 +32,10 @@ nav.scrolled{padding:14px 48px;background:rgba(10,10,8,0.92);backdrop-filter:blu
 .hero{position:relative;height:100vh;min-height:600px;overflow:hidden;}
 .hero-slide{position:absolute;inset:0;background-size:cover;background-position:center top;opacity:0;transform:scale(1.05);transition:opacity 2.5s ease-in-out,transform 12s ease-out;will-change:opacity,transform;}
 .hero-slide.active{opacity:1;transform:scale(1.0);}
-#s1{background-image:url('spring.png');}
-#s3{background-image:url('summer.png');}
-#s5{background-image:url('autumn.png');}
-#s7{background-image:url('winter.png');}
+#s1{background-image:url('spring.webp');}
+#s3{background-image:url('summer.webp');}
+#s5{background-image:url('autumn.webp');}
+#s7{background-image:url('winter.webp');}
 
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,8,0.3) 0%,rgba(10,10,8,0.05) 40%,rgba(10,10,8,0.5) 75%,rgba(10,10,8,0.85) 100%);z-index:2;}
 .hero-dim{position:absolute;inset:0;background:rgba(0,0,0,0);z-index:3;pointer-events:none;transition:background .8s ease;}
@@ -250,7 +250,7 @@ footer{background:var(--dark);border-top:1px solid rgba(201,168,76,0.1);padding:
 
 <!-- HERO -->
 <div class="hero" id="hero">
-  <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="spring.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
+  <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="spring.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
     <source src="seasons.mp4" type="video/mp4">
   </video>
   <div class="hero-overlay"></div>
@@ -376,7 +376,7 @@ footer{background:var(--dark);border-top:1px solid rgba(201,168,76,0.1);padding:
     <div class="products-grid reveal" id="product-grid">
       <!-- 골드바 -->
       <div class="product-card" data-cat="goldbar" onclick="location.href='goldbar.html'" style="cursor:pointer;">
-        <div class="product-bg" style="background:linear-gradient(135deg,#2d1f0e,#1a1000);background-image:url('card_goldbar.png');background-size:cover;background-position:center;"></div>
+        <div class="product-bg" style="background:linear-gradient(135deg,#2d1f0e,#1a1000);background-image:url('card_goldbar.webp');background-size:cover;background-position:center;"></div>
         <div class="product-overlay">
           <div class="product-name">골드바 · 덩이금</div>
           <div class="product-sub">999.9 · 1돈 ~ 10돈</div>
@@ -385,7 +385,7 @@ footer{background:var(--dark);border-top:1px solid rgba(201,168,76,0.1);padding:
       </div>
       <!-- 선물용 순금 -->
       <div class="product-card" data-cat="gift" onclick="location.href='gift.html'" style="cursor:pointer;">
-        <div class="product-bg" style="background:linear-gradient(135deg,#3a3a3a 0%,#2a2a2a 40%,#404040 50%,#2a2a2a 60%,#1e1e1e 100%);background-image:url('card_gift.png');background-size:cover;background-position:center;"></div>
+        <div class="product-bg" style="background:linear-gradient(135deg,#3a3a3a 0%,#2a2a2a 40%,#404040 50%,#2a2a2a 60%,#1e1e1e 100%);background-image:url('card_gift.webp');background-size:cover;background-position:center;"></div>
         <div class="product-overlay">
           <div class="product-name">선물용 순금</div>
           <div class="product-sub">24K · 돌반지 · 기념품</div>
@@ -394,7 +394,7 @@ footer{background:var(--dark);border-top:1px solid rgba(201,168,76,0.1);padding:
       </div>
       <!-- 쥬얼리 -->
       <div class="product-card" data-cat="jewellery" onclick="location.href='jewellery.html'" style="cursor:pointer;">
-        <div class="product-bg" style="background:linear-gradient(135deg,#3a3a3a 0%,#2a2a2a 40%,#484848 50%,#2a2a2a 60%,#1e1e1e 100%);background-image:url('card_jewellery.png');background-size:cover;background-position:center;"></div>
+        <div class="product-bg" style="background:linear-gradient(135deg,#3a3a3a 0%,#2a2a2a 40%,#484848 50%,#2a2a2a 60%,#1e1e1e 100%);background-image:url('card_jewellery.webp');background-size:cover;background-position:center;"></div>
         <div class="product-overlay">
           <div class="product-name">순금 쥬얼리</div>
           <div class="product-sub">반지 · 팔찌 · 목걸이</div>
@@ -407,10 +407,10 @@ footer{background:var(--dark);border-top:1px solid rgba(201,168,76,0.1);padding:
 
 <!-- SEASON STRIP -->
 <div class="seasons-strip" onclick="location.href='display.html'" style="cursor:pointer;">
-  <div class="season-strip-item"><div class="season-strip-img" style="background-image:url('spring.png')"></div><div class="season-strip-overlay"><div class="season-strip-label">봄 · Spring</div></div></div>
-  <div class="season-strip-item"><div class="season-strip-img" style="background-image:url('summer.png')"></div><div class="season-strip-overlay"><div class="season-strip-label">여름 · Summer</div></div></div>
-  <div class="season-strip-item"><div class="season-strip-img" style="background-image:url('autumn.png')"></div><div class="season-strip-overlay"><div class="season-strip-label">가을 · Autumn</div></div></div>
-  <div class="season-strip-item"><div class="season-strip-img" style="background-image:url('winter.png')"></div><div class="season-strip-overlay"><div class="season-strip-label">겨울 · Winter</div></div></div>
+  <div class="season-strip-item"><div class="season-strip-img" style="background-image:url('spring.webp')"></div><div class="season-strip-overlay"><div class="season-strip-label">봄 · Spring</div></div></div>
+  <div class="season-strip-item"><div class="season-strip-img" style="background-image:url('summer.webp')"></div><div class="season-strip-overlay"><div class="season-strip-label">여름 · Summer</div></div></div>
+  <div class="season-strip-item"><div class="season-strip-img" style="background-image:url('autumn.webp')"></div><div class="season-strip-overlay"><div class="season-strip-label">가을 · Autumn</div></div></div>
+  <div class="season-strip-item"><div class="season-strip-img" style="background-image:url('winter.webp')"></div><div class="season-strip-overlay"><div class="season-strip-label">겨울 · Winter</div></div></div>
 </div>
 <div onclick="location.href='display.html'" style="cursor:pointer;text-align:center;padding:18px;background:rgba(201,168,76,0.06);border-top:1px solid rgba(201,168,76,0.15);border-bottom:1px solid rgba(201,168,76,0.15);">
   <span style="font-family:'Noto Serif KR',serif;font-size:clamp(13px,2vw,16px);color:var(--gold-light);letter-spacing:2px;">내 금, 얼마일까? 지금 여기를 클릭해서 확인해보세요 →</span>
@@ -483,7 +483,7 @@ footer{background:var(--dark);border-top:1px solid rgba(201,168,76,0.1);padding:
       <div style="display:flex;flex-direction:column;gap:16px;">
         <!-- 지도 이미지 -->
         <div style="width:100%;overflow:hidden;border:1px solid rgba(201,168,76,0.12);">
-          <img src="map_location.png" alt="사계절 금거래소 위치" style="width:100%;display:block;">
+          <img src="map_location.webp" alt="사계절 금거래소 위치" style="width:100%;display:block;">
         </div>
         <!-- 지도 버튼 -->
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
@@ -753,7 +753,7 @@ function filterProducts(cat){
 }
 
 window.onload=function(){
-  ['spring.png','summer.png','autumn.png','winter.png'].forEach(s=>{new Image().src=s;});
+  ['spring.webp','summer.webp','autumn.webp','winter.webp'].forEach(s=>{new Image().src=s;});
 };
 
 const nav=document.getElementById('nav');
