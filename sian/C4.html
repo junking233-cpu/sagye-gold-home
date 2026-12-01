@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- 🔴 시안 C4 (베이지 + 커피색 · 벨벳 · 살짝 유광) — 사장님 확인용 · 검색에 안 나오게 -->
+<!-- 🔴 시안 C4 (베이지 + 커피색 · 무광 벨벳) — 사장님 확인용 · 검색에 안 나오게 -->
 <meta name="robots" content="noindex, nofollow">
 <title>사계절 금거래소</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,12 +15,14 @@
   --gold:#B38A4A; --gold-l:#86622D; --gold-d:#6B4E26;
   --line:rgba(150,112,60,.40); --line-soft:rgba(150,112,60,.22);
   --text:#34251A; --muted:rgba(52,37,26,.76); --faint:rgba(52,37,26,.54);
-  --btn:linear-gradient(180deg,#6E4C35 0%,#523826 48%,#3F2A1C 52%,#4A3222 100%);
+  --btn:linear-gradient(180deg,#5A3D2A 0%,#432C1E 100%);
   --spring:#E58FA5; --summer:#5FAE84; --autumn:#D9773A; --winter:#8DB3D6;
-  --metal:linear-gradient(90deg,#8A6630,#E7CF97 50%,#8A6630);
+  --metal:linear-gradient(90deg,#A27C42,#C9A462 50%,#A27C42);
   --satin:linear-gradient(135deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 62%,rgba(255,255,255,.42) 100%);
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .31 0 0 0 0 .2 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --grain-v:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .84 0 0 0 0 .68 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --pile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.2' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .28'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --mottle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0045 .009' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -213,33 +215,85 @@ body{background:var(--grain),var(--bg)}
   --gold-l:#E6CA8E; --gold-d:#E6CA8E;
   color:var(--text);
   background:
-    var(--grain-v),
-    radial-gradient(110% 80% at 16% 0%,rgba(255,214,160,.15),transparent 55%),
-    radial-gradient(80% 90% at 92% 100%,rgba(0,0,0,.40),transparent 60%),
-    linear-gradient(118deg,transparent 30%,rgba(255,222,172,.08) 45%,transparent 58%),
-    linear-gradient(62deg,transparent 55%,rgba(255,222,172,.05) 68%,transparent 80%),
-    linear-gradient(180deg,#3E2C1F,#2A1C13) !important;
+    var(--pile),
+    linear-gradient(104deg,transparent 12%,rgba(0,0,0,.26) 28%,transparent 42%,rgba(150,96,60,.20) 55%,transparent 68%,rgba(0,0,0,.20) 82%,transparent 94%),
+    radial-gradient(55% 95% at 28% 18%,rgba(148,92,58,.42),transparent 70%),
+    radial-gradient(45% 80% at 82% 92%,rgba(118,72,44,.30),transparent 70%),
+    radial-gradient(140% 120% at 50% 40%,transparent 50%,rgba(8,4,2,.6) 100%),
+    linear-gradient(170deg,#311C12 0%,#24140C 55%,#1B0F09 100%) !important;
+  background-size:220px 220px,auto,auto,auto,auto,auto !important;
+  background-blend-mode:overlay,normal,normal,normal,normal,normal !important;
   border-color:rgba(0,0,0,.25) !important}
 .hero.velvet::after{display:none}
 .hero.velvet h1 em{background:linear-gradient(180deg,#F6DFA5,#D2A95E 55%,#A9772F);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .velvet .hero-art .glow{display:block;background:radial-gradient(circle,rgba(246,196,120,.20),transparent 65%)}
 .velvet .hero-art .b1,.velvet .hero-art .b2{box-shadow:0 0 0 1px rgba(231,207,151,.65),0 0 0 6px #33241A,0 0 0 7px rgba(231,207,151,.35),0 30px 60px rgba(0,0,0,.5)}
-.velvet .btn-gold{background:linear-gradient(180deg,#F3DCA0 0%,#D9B66E 48%,#B88E47 52%,#CBA35C 100%);color:#2E2017;box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.55)}
-.velvet .btn-line{border-color:#E6CA8E;color:#F6EBD9;background:rgba(255,240,215,.04)}
+.velvet .btn-gold{background:linear-gradient(180deg,#DDBE82,#C59C5A);color:#2A190E;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.velvet .btn-line{border-color:rgba(230,202,142,.8);color:#F6EBD9;background:transparent}
 .velvet .btn-line:hover{background:rgba(255,240,215,.1)}
 /* 금색 선은 금속처럼 */
 .hero .bar,.price-head .bar,.band .bar,.sdots::before{background:var(--metal)}
-/* 베이지 — 살짝 유광 새틴 */
-.btn-gold{background:var(--btn);color:#F7ECD8;box-shadow:0 8px 22px rgba(52,37,26,.24),inset 0 1px 0 rgba(255,255,255,.28)}
-.btn-line{background:var(--satin),rgba(255,252,246,.7)}
-.talk{background:linear-gradient(180deg,#F6E6C2,#E2C894);color:#3F2A1C}
-.price-box{background:var(--satin),var(--bg3)}
-th{background:linear-gradient(180deg,#5C412D,#46301F);color:#F3DFB3}
-.cat .name,.item .info{background:var(--satin),linear-gradient(180deg,#FFFCF6,#F5ECDF)}
-details,.cs ul{background:var(--satin),var(--bg3)}
-.ask{background:var(--satin),rgba(255,252,246,.6)}
-.step .ico{background:var(--satin),radial-gradient(circle,rgba(179,138,74,.12),transparent 70%)}
+/* 베이지 — 무광 (반짝임 없음) */
+.btn-gold{background:var(--btn);color:#F7ECD8;box-shadow:0 8px 22px rgba(52,37,26,.22)}
+.btn-line{background:rgba(255,252,246,.55)}
+.talk{background:#EBD7AE;color:#3F2A1C}
+.price-box{background:var(--bg3)}
+th{background:#4B3323;color:#F0DCAF}
+.cat .name,.item .info{background:#FFFCF6}
+details,.cs ul{background:var(--bg3)}
+.ask{background:transparent}
+.step .ico{background:radial-gradient(circle,rgba(179,138,74,.12),transparent 70%)}
 footer.velvet{padding-top:42px}
+
+/* ── 넓은 PC 화면 (사장님 「PC 로 볼 때 양옆이 너무 허전」) — 내용 넓고 크게 · 양옆 빈 곳에 사계절 로고 무늬 ── */
+.deco{display:none}
+.hero,.price,section,.band,footer{position:relative;z-index:1}
+@media (min-width:1280px){
+  .wrap{max-width:1400px;padding:0 clamp(32px,3.5vw,64px)}
+}
+@media (min-width:1500px){
+  .top .wrap{height:86px}
+  .brand img{width:52px;height:52px}
+  .brand-kr{font-size:24px}
+  .menu a{font-size:15.5px}
+  .menu li+li::before{margin:0 22px}
+  .hero .wrap{min-height:640px}
+  .hero h1{font-size:52px}
+  .hero p{font-size:17px}
+  .btn{height:58px;padding:0 36px;font-size:17px}
+  .hero-art{height:560px}
+  .hero-art .b1{width:440px;right:30px;top:46px}
+  .hero-art .b2{width:230px;left:30px;bottom:34px}
+  section{padding:96px 0}
+  .price{padding:84px 0 90px}
+  .price-box{grid-template-columns:360px 1fr}
+  .price-head h2{font-size:40px}
+  th,td{padding:18px 26px;font-size:17.5px}
+  .duo .btn{height:68px;font-size:18px}
+  .sec-title{margin-bottom:52px}
+  .sec-title h2{font-size:34px}
+  .cats,.best{gap:26px}
+  .cat .name{font-size:21px;padding:19px 0 21px}
+  .item .nm{font-size:18px}
+  .step{width:180px}
+  .step .ico{width:96px;height:96px}
+  .step .ico svg{width:42px;height:42px}
+  .step b{font-size:20px}
+  .band .wrap{padding-top:84px;padding-bottom:84px}
+  .band h2{font-size:44px}
+  .band p{font-size:17px}
+  summary{font-size:17.5px;padding:22px 24px}
+  .cs li{font-size:16.5px}
+}
+@media (min-width:1700px){
+  .wrap{max-width:1500px}
+}
+@media (min-width:1440px){
+  .deco{display:block;position:fixed;top:50%;width:620px;height:620px;margin-top:-310px;z-index:0;pointer-events:none;
+    background:url('../logo_mark_t.webp') center/contain no-repeat;opacity:.075}
+  .deco-l{left:-250px}
+  .deco-r{right:-250px}
+}
 
 /* ── 휴대폰 ── */
 @media (max-width:860px){
@@ -311,6 +365,8 @@ footer.velvet{padding-top:42px}
 </style>
 </head>
 <body>
+<!-- 넓은 PC 화면에서만 — 양옆 빈 곳 사계절 로고 무늬 (베이지 칸에서만 보임) -->
+<div class="deco deco-l" aria-hidden="true"></div><div class="deco deco-r" aria-hidden="true"></div>
 
 <!-- 맨 위 -->
 <header class="top">
