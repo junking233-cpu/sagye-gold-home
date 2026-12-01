@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 🔴 시안 C2 (따뜻한 블랙 · 사계절) — 사장님 확인용 · 검색에 안 나오게 -->
+<meta name="robots" content="noindex, nofollow">
+<title>사계절 금거래소</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#15110d; --bg2:#1b1611; --bg3:#211b14;
+  --gold:#D6A75A; --gold-l:#F1D08F; --gold-d:#A8793A;
+  --line:rgba(214,167,90,.34); --line-soft:rgba(214,167,90,.17);
+  --text:#F7EDDB; --muted:rgba(247,237,219,.70); --faint:rgba(247,237,219,.44);
+  --btn:linear-gradient(180deg,#F6DDA0 0%,#E2B76A 45%,#C08D45 100%);
+  --spring:#EFA7B8; --summer:#8CC7A1; --autumn:#E08A4F; --winter:#DCE6EF;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;overflow-x:hidden;line-height:1.5}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.serif{font-family:'Noto Serif KR',serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+
+/* ── 맨 위 ── */
+.top{position:sticky;top:0;z-index:50;background:rgba(21,17,13,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand img{width:44px;height:44px;object-fit:contain;mix-blend-mode:screen;filter:brightness(1.1) drop-shadow(0 0 6px rgba(201,168,76,.35))}
+.brand-kr{font-family:'Noto Serif KR',serif;font-size:21px;font-weight:600;letter-spacing:2px;color:var(--text)}
+.brand-en{font-family:'Cormorant Garamond',serif;font-size:10.5px;letter-spacing:3px;color:var(--gold);margin-top:1px}
+.menu{display:flex;list-style:none;align-items:center}
+.menu li+li::before{content:"";display:inline-block;width:1px;height:12px;background:var(--line);margin:0 18px;vertical-align:middle}
+.menu a{font-size:14px;color:var(--muted);letter-spacing:.5px;transition:color .2s}
+.menu a:hover{color:var(--gold-l)}
+
+/* ── 첫 화면 ── */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line-soft);
+  background:radial-gradient(ellipse 40% 60% at 8% 0%,rgba(240,180,110,.09),transparent 70%),radial-gradient(ellipse 55% 75% at 74% 46%,#4a3317 0%,#2a1e12 38%,#1a140e 68%,var(--bg) 100%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.012) 0 2px,transparent 2px 7px)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:520px;gap:24px}
+.hero h1{font-family:'Noto Serif KR',serif;font-weight:600;font-size:clamp(30px,4.2vw,50px);line-height:1.38;letter-spacing:1px}
+.hero h1 em{font-style:normal;background:linear-gradient(180deg,#FBE3AE,#DDA95C 60%,#B0782F);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .bar{width:56px;height:2px;background:var(--gold);margin:26px 0 22px}
+.sdots{display:flex;align-items:center;gap:8px;margin:26px 0 22px}
+.sdots::before{content:"";width:44px;height:2px;background:var(--gold);margin-right:6px}
+.sdots i{width:8px;height:8px;border-radius:50%}
+.sdots i:nth-child(1){background:var(--spring)}.sdots i:nth-child(2){background:var(--summer)}.sdots i:nth-child(3){background:var(--autumn)}.sdots i:nth-child(4){background:var(--winter)}
+.hero p{color:var(--muted);font-size:15.5px;letter-spacing:.5px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 30px;border-radius:12px;font-family:'Noto Serif KR',serif;font-size:16px;font-weight:600;letter-spacing:1px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-gold{background:var(--btn);color:#1a1408;box-shadow:0 6px 22px rgba(201,168,76,.22),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,168,76,.35)}
+.btn-line{border:1.5px solid var(--gold);color:var(--gold-l)}
+.btn-line:hover{background:rgba(201,168,76,.08)}
+.hero-art{position:relative;height:460px}
+.hero-art .b1,.hero-art .b2{position:absolute;-webkit-mask-image:radial-gradient(ellipse 46% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 46% 50% at 50% 50%,#000 55%,transparent 100%)}
+.hero-art .b1,.hero-art .b2{filter:sepia(.28) saturate(1.08)}
+.hero-art .b1{width:440px;right:30px;top:6px}
+.hero-art .b2{width:260px;left:0;bottom:-4px}
+.hero-art .glow{position:absolute;right:70px;top:60px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(246,196,120,.24),transparent 65%)}
+
+/* ── 섹션 제목 ── */
+section{padding:76px 0}
+.sec-title{display:flex;align-items:center;gap:22px;justify-content:center;margin-bottom:40px}
+.sec-title::before,.sec-title::after{content:"";flex:1;max-width:220px;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
+.sec-title::after{background:linear-gradient(270deg,transparent,var(--line))}
+.sec-title h2{font-family:'Noto Serif KR',serif;font-size:clamp(22px,2.6vw,30px);font-weight:600;letter-spacing:2px;white-space:nowrap;position:relative;padding-bottom:16px}
+.sec-title h2::after{content:"";position:absolute;left:50%;bottom:0;width:6px;height:6px;border-radius:50%;background:var(--spring);transform:translateX(-24px);box-shadow:14px 0 0 var(--summer),28px 0 0 var(--autumn),42px 0 0 var(--winter)}
+
+/* ── 오늘의 금시세 ── */
+.price{padding:64px 0 70px;border-bottom:1px solid var(--line-soft)}
+.price-box{display:grid;grid-template-columns:300px 1fr;gap:0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#1f1913,#18130e);overflow:hidden}
+.price-head{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:36px 24px;border-right:1px solid var(--line-soft)}
+.price-head h2{font-family:'Noto Serif KR',serif;font-size:34px;font-weight:600;letter-spacing:2px}
+.price-head .bar{width:48px;height:2px;background:var(--gold);margin:16px auto}
+.price-head p{color:var(--muted);font-size:15px}
+.price-head .upd{margin-top:10px;font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:2px;color:var(--gold)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:15px 22px;text-align:center;border-bottom:1px solid var(--line-soft);font-size:16px}
+th{font-family:'Noto Serif KR',serif;font-weight:600;color:var(--gold-l);background:rgba(214,167,90,.09);font-size:15px;letter-spacing:1px}
+td:first-child,th:first-child{text-align:left;padding-left:30px}
+td:first-child{font-family:'Noto Serif KR',serif;font-weight:500}
+td:first-child small{color:var(--faint);font-size:12.5px;margin-left:6px;font-family:'Noto Sans KR',sans-serif}
+td.v{font-weight:700;letter-spacing:.3px;font-variant-numeric:tabular-nums}
+td.s{color:var(--faint);font-size:14px}
+tr:last-child td{border-bottom:none}
+.price-note{margin-top:14px;text-align:center;color:var(--faint);font-size:13px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.duo .btn{height:62px;font-size:17px}
+.talk{display:inline-flex;align-items:center;justify-content:center;width:44px;height:28px;border-radius:50%/60%;background:#2a1c0c;color:#F6DDA0;font:700 10px 'Noto Sans KR',sans-serif;letter-spacing:.5px}
+
+/* ── 종류 6칸 ── */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cat{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg3);transition:transform .25s,border-color .25s}
+.cat:hover{transform:translateY(-3px);border-color:var(--gold)}
+.cat .img{aspect-ratio:16/10;background-size:cover;background-position:center}
+.cat .name{padding:16px 0 18px;text-align:center;font-family:'Noto Serif KR',serif;font-size:19px;font-weight:600;letter-spacing:2px;border-top:1px solid var(--line-soft);background:linear-gradient(180deg,#231c15,#1b1610)}
+
+/* ── 베스트 & 신상 ── */
+.best{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.item{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg3);display:flex;flex-direction:column}
+.item .img{aspect-ratio:1/1;background-size:cover;background-position:center}
+.item .info{padding:16px 14px 18px;text-align:center;border-top:1px solid var(--line-soft)}
+.item .nm{font-family:'Noto Serif KR',serif;font-size:16.5px;font-weight:600;letter-spacing:1px}
+.item .sub{color:var(--faint);font-size:12.5px;margin-top:4px}
+.ask{display:inline-block;margin-top:12px;padding:7px 22px;border:1px solid var(--gold);border-radius:999px;color:var(--gold-l);font-size:13.5px;transition:background .2s}
+.ask:hover{background:rgba(201,168,76,.1)}
+
+/* ── 금 매입 절차 ── */
+.steps{display:flex;align-items:flex-start;justify-content:center;gap:10px}
+.step{width:150px;text-align:center}
+.step .ico{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(201,168,76,.10),transparent 70%)}
+.step .ico svg{width:38px;height:38px;stroke:var(--gold-l);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.step b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 7px 3px 0;vertical-align:middle;background:var(--c)}
+.step b{display:block;font-family:'Noto Serif KR',serif;font-size:18px;font-weight:600;letter-spacing:1px}
+.step span{display:block;margin-top:6px;color:var(--faint);font-size:13px;line-height:1.5}
+.arrow{margin-top:30px;color:var(--gold);font-size:24px;width:36px;text-align:center}
+
+/* ── 브랜드 띠 ── */
+.band{position:relative;overflow:hidden;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:radial-gradient(ellipse 50% 90% at 20% 50%,#2c2015 0%,#1a140e 60%,var(--bg) 100%)}
+.band-in{display:grid;grid-template-columns:1fr 1.3fr;gap:44px;align-items:center}
+.band .eyebrow{color:var(--gold);font-size:13.5px;letter-spacing:1.5px;margin-bottom:12px;font-family:'Noto Serif KR',serif}
+.band p{line-height:1.95}
+.season4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.season4 .s{position:relative;aspect-ratio:3/4.3;border-radius:14px;overflow:hidden;border:1px solid var(--line);background-size:cover;background-position:center}
+.season4 .s::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,13,0) 45%,rgba(21,17,13,.85) 100%)}
+.season4 .s span{position:absolute;left:0;right:0;bottom:14px;z-index:1;text-align:center;font-family:'Noto Serif KR',serif;font-size:18px;font-weight:600;letter-spacing:3px;color:var(--text)}
+.season4 .s span::before{content:"";display:block;width:18px;height:3px;border-radius:2px;margin:0 auto 8px;background:var(--c)}
+.band .pic{position:absolute;right:0;top:0;bottom:0;width:58%;background:url('../card_goldbar.webp') center/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,#000 45%);opacity:.9}
+.band .wrap{position:relative;z-index:1;padding-top:64px;padding-bottom:64px}
+.band h2{font-family:'Noto Serif KR',serif;font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:3px}
+.band .bar{width:48px;height:2px;background:var(--gold);margin:18px 0}
+.band p{color:var(--muted);font-size:16px;letter-spacing:1px}
+
+/* ── 금 알아보기 ── */
+.know{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+details{border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:18px 20px;font-family:'Noto Serif KR',serif;font-size:16px;font-weight:600;letter-spacing:.5px}
+summary::-webkit-details-marker{display:none}
+summary svg{width:26px;height:26px;flex-shrink:0;stroke:var(--gold-l);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+summary::after{content:"›";margin-left:auto;color:var(--gold);font-size:22px;transition:transform .2s}
+details[open] summary::after{transform:rotate(90deg)}
+details .body{padding:0 20px 20px;color:var(--muted);font-size:14.5px;line-height:1.8;border-top:1px solid var(--line-soft);padding-top:14px}
+details .body b{color:var(--gold-l);font-weight:500}
+
+/* ── 고객센터 ── */
+.cs{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.cs ul{list-style:none;border:1px solid var(--line);border-radius:16px;padding:10px 26px;background:var(--bg2)}
+.cs li{display:flex;gap:18px;padding:15px 0;border-bottom:1px solid var(--line-soft);font-size:15px}
+.cs li:last-child{border-bottom:none}
+.cs li .k{width:72px;flex-shrink:0;color:var(--gold);font-family:'Noto Serif KR',serif;font-weight:600}
+.cs li .v{color:var(--muted)}
+.cs .map{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#111}
+.cs .map img{width:100%;height:100%;object-fit:cover;filter:brightness(.86) sepia(.2) saturate(.9)}
+
+/* ── 바닥 ── */
+footer{border-top:1px solid var(--line-soft);padding:36px 0 110px;text-align:center;color:var(--faint);font-size:12.5px;line-height:1.9}
+footer .f1{font-family:'Noto Serif KR',serif;color:var(--muted);font-size:15px;letter-spacing:2px}
+
+/* ── 떠 있는 단추 ── */
+.float{position:fixed;right:20px;bottom:24px;z-index:60;display:flex;flex-direction:column;gap:10px}
+.float a{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.6);transition:transform .2s}
+.float a:hover{transform:scale(1.1)}
+
+/* ── 휴대폰 ── */
+@media (max-width:860px){
+  .wrap{padding:0 16px}
+  .top .wrap{height:auto;flex-direction:column;align-items:stretch;gap:0;padding-top:10px}
+  .brand img{width:36px;height:36px}
+  .brand-kr{font-size:18px}
+  .menu{overflow-x:auto;scrollbar-width:none;padding:10px 0 12px;justify-content:space-between}
+  .menu::-webkit-scrollbar{display:none}
+  .menu li{flex-shrink:0}
+  .menu li+li::before{margin:0 10px}
+  .menu a{font-size:13.5px}
+  .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:34px;padding-bottom:10px;gap:0}
+  .hero p{font-size:14.5px}
+  .cta{margin-top:24px;gap:10px}
+  .cta .btn{flex:1;padding:0 12px;height:50px;font-size:15px}
+  .hero-art{height:300px;margin-top:6px}
+  .hero-art .b1{width:300px;right:-6px;top:0}
+  .hero-art .b2{width:180px;left:-6px;bottom:0}
+  .hero-art .glow{right:20px;top:30px;width:260px;height:260px}
+  section{padding:52px 0}
+  .sec-title{gap:12px;margin-bottom:26px}
+  .price{padding:40px 0 48px}
+  .price-box{grid-template-columns:1fr}
+  .price-head{border-right:none;border-bottom:1px solid var(--line-soft);padding:24px 16px 20px}
+  .price-head h2{font-size:26px}
+  .price-head .bar{margin:12px auto}
+  th,td{padding:13px 10px;font-size:14.5px}
+  td:first-child,th:first-child{padding-left:16px}
+  td:first-child small{display:block;margin-left:0}
+  td.s{font-size:12.5px}
+  .duo{gap:10px}
+  .duo .btn{height:56px;font-size:14.5px;letter-spacing:0;padding:0 6px;gap:6px;white-space:nowrap}
+  .talk{width:32px;height:21px;font-size:8px;flex-shrink:0}
+  .cats{gap:10px}
+  .cat{border-radius:12px}
+  .cat .img{aspect-ratio:1/1}
+  .cat .name{font-size:14.5px;padding:11px 0 12px;letter-spacing:0;white-space:nowrap}
+  .best{grid-template-columns:repeat(2,1fr);gap:10px}
+  .item .nm{font-size:15px}
+  .steps{gap:0}
+  .step{width:78px}
+  .step .ico{width:58px;height:58px;margin-bottom:10px}
+  .step .ico svg{width:28px;height:28px}
+  .step b{font-size:14.5px;letter-spacing:0}
+  .step span{display:none}
+  .arrow{margin-top:16px;width:18px;font-size:18px}
+  .band-in{grid-template-columns:1fr;gap:26px}
+  .band p{font-size:14.5px}
+  .season4{gap:6px}
+  .season4 .s{border-radius:10px;aspect-ratio:3/4.6}
+  .season4 .s span{font-size:14.5px;letter-spacing:1px;bottom:10px}
+  .season4 .s span::before{width:14px;margin-bottom:6px}
+  .sdots{margin:22px 0 18px}
+  .band .wrap{padding-top:48px;padding-bottom:48px}
+  .know{grid-template-columns:1fr;gap:10px}
+  .cs{grid-template-columns:1fr;gap:14px}
+  .cs ul{padding:6px 18px}
+  .cs li{font-size:14px;gap:12px}
+  .cs li .k{width:62px}
+  .float{right:14px;bottom:16px}
+  .float a{width:46px;height:46px}
+}
+</style>
+</head>
+<body>
+
+<!-- 맨 위 -->
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="brand">
+      <img src="../logo_mark.webp" alt="사계절 금거래소">
+      <div><div class="brand-kr">사계절금거래소</div><div class="brand-en">FOUR SEASONS GOLD EXCHANGE</div></div>
+    </a>
+    <ul class="menu">
+      <li><a href="#price">금시세</a></li>
+      <li><a href="../display.html">금 매입</a></li>
+      <li><a href="../jewellery.html">주얼리</a></li>
+      <li><a href="../goldbar.html">골드바</a></li>
+      <li><a href="../silver.html">실버바</a></li>
+      <li><a href="#cs">고객센터</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- 첫 화면 -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>계절은 변해도,<br><em>가치는 변하지 않습니다.</em></h1>
+      <div class="sdots"><i></i><i></i><i></i><i></i></div>
+      <p>소중한 순간마다, 사계절이 함께합니다</p>
+      <div class="cta">
+        <a href="#price" class="btn btn-gold">오늘의 금시세</a>
+        <a href="http://pf.kakao.com/_xmuxfCX" target="_blank" rel="noopener" class="btn btn-line">금 매입 상담</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="glow"></div>
+      <img class="b1" src="../goldbar_10don.webp" alt="">
+      <img class="b2" src="../goldbar_1don.webp" alt="">
+    </div>
+  </div>
+</div>
+
+<!-- 오늘의 금시세 (장부 「손님 시세」 사계절 탭 · prices.js 가 숫자를 채움) -->
+<div class="price" id="price">
+  <div class="wrap">
+    <div class="price-box">
+      <div class="price-head">
+        <h2>오늘의 금시세</h2>
+        <div class="bar"></div>
+        <p>1돈 (3.75g) 기준</p>
+        <div class="upd" id="price-updated"></div>
+      </div>
+      <table>
+        <thead><tr><th>품목</th><th>내가 살 때</th><th>내가 팔 때</th></tr></thead>
+        <tbody>
+          <tr><td>순금 24K <small>골드바</small></td><td class="v" id="buy-gold">-</td><td class="v" id="sell-gold">-</td></tr>
+          <tr><td>18K</td><td class="s">제품 시세 적용</td><td class="v" id="sell-18k">-</td></tr>
+          <tr><td>14K</td><td class="s">제품 시세 적용</td><td class="v" id="sell-14k">-</td></tr>
+          <tr><td>백금</td><td class="s">제품 시세 적용</td><td class="v" id="sell-pt">-</td></tr>
+          <tr><td>실버바 <small>1kg 기준</small></td><td class="v" id="buy-silver">-</td><td class="v" id="sell-silver">-</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="price-note">※ 시세는 매일 업데이트됩니다. 정확한 가격은 매장으로 문의해 주세요.</p>
+    <div class="duo">
+      <a href="http://pf.kakao.com/_xmuxfCX" target="_blank" rel="noopener" class="btn btn-gold"><span class="talk">TALK</span>카카오 채널 안내</a>
+      <a href="#cs" class="btn btn-line">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#E8D08A"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+        우리 매장 위치 확인</a>
+    </div>
+  </div>
+</div>
+
+<!-- 종류 6칸 -->
+<section>
+  <div class="wrap">
+    <div class="cats">
+      <a class="cat" href="../jewellery.html"><div class="img" style="background-image:url('../card_jewellery.webp')"></div><div class="name">주얼리</div></a>
+      <a class="cat" href="../goldbar.html"><div class="img" style="background-image:url('../goldbar_1don.webp')"></div><div class="name">골드바</div></a>
+      <a class="cat" href="../silver.html"><div class="img" style="background-image:url('../silver_bar_1kg.webp')"></div><div class="name">실버바</div></a>
+      <a class="cat" href="../gift.html"><div class="img" style="background-image:url('../gift_ring1.webp')"></div><div class="name">돌반지</div></a>
+      <a class="cat" href="../gift.html"><div class="img" style="background-image:url('../gift_key.webp')"></div><div class="name">순금 열쇠·상패</div></a>
+      <a class="cat" href="../display.html"><div class="img" style="background-image:url('../deong_1don.webp')"></div><div class="name">금 매입</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- 베스트 & 신상 -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-title"><h2>BEST &amp; NEW</h2></div>
+    <div class="best">
+      <div class="item"><a href="../gold_necklace.html" class="img" style="background-image:url('../tma0009n%206.23g%200.6%2065.webp')"></a><div class="info"><div class="nm">데이지 목걸이</div><div class="sub">순금 목걸이</div><a class="ask" href="http://pf.kakao.com/_xmuxfCX" target="_blank" rel="noopener">가격 문의</a></div></div>
+      <div class="item"><a href="../gold_ring.html" class="img" style="background-image:url('../tma0020r%203.75%2045.webp')"></a><div class="info"><div class="nm">복(福) 반지</div><div class="sub">순금 반지</div><a class="ask" href="http://pf.kakao.com/_xmuxfCX" target="_blank" rel="noopener">가격 문의</a></div></div>
+      <div class="item"><a href="../gold_ring.html" class="img" style="background-image:url('../tmr1038%203.75%2040.webp')"></a><div class="info"><div class="nm">트위스트 반지</div><div class="sub">순금 반지</div><a class="ask" href="http://pf.kakao.com/_xmuxfCX" target="_blank" rel="noopener">가격 문의</a></div></div>
+      <div class="item"><a href="../gold_bracelet.html" class="img" style="background-image:url('../tmr7059n%204.34g%200.56%2070.webp')"></a><div class="info"><div class="nm">클로버 팔찌</div><div class="sub">순금 팔찌</div><a class="ask" href="http://pf.kakao.com/_xmuxfCX" target="_blank" rel="noopener">가격 문의</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 금 매입 절차 -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-title"><h2>금 매입 절차</h2></div>
+    <div class="steps">
+      <div class="step" style="--c:var(--spring)"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/><path d="M10 20v-4h4v4"/></svg></div><b>방문</b><span>매장으로 편하게<br>오세요</span></div>
+      <div class="arrow">›</div>
+      <div class="step" style="--c:var(--summer)"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg></div><b>감정</b><span>고객님 앞에서<br>직접 감정</span></div>
+      <div class="arrow">›</div>
+      <div class="step" style="--c:var(--autumn)"><div class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 10v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4"/><path d="M5 14v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4"/></svg></div><b>금액 안내</b><span>오늘 시세로<br>정확하게</span></div>
+      <div class="arrow">›</div>
+      <div class="step" style="--c:var(--winter)"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 11l4-4 4 2 3-2 4 1 5 4"/><path d="M2 11l6 6c.8.8 2 .8 2.8 0l.4-.4"/><path d="M22 11l-5.5 5.5c-.8.8-2 .8-2.8 0L9 12"/><path d="M13 7l-3 3c-.6.6-.6 1.4 0 2s1.4.6 2 0l2-2"/></svg></div><b>거래</b><span>현금 · 통장으로<br>바로</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 브랜드 띠 -->
+<div class="band">
+  <div class="wrap band-in">
+    <div>
+      <div class="eyebrow">인천 가정동 — 家庭, 가족이 모이는 곳</div>
+      <h2>사계절금거래소</h2>
+      <div class="bar"></div>
+      <p>봄처럼 새롭고, 여름처럼 뜨겁고,<br>가을처럼 풍요롭고, 겨울처럼 단단하게.<br>가족의 소중한 순간마다, 사계절이 함께하겠습니다.</p>
+    </div>
+    <div class="season4">
+      <div class="s" style="background-image:url('../spring.webp');--c:var(--spring)"><span>봄</span></div>
+      <div class="s" style="background-image:url('../summer.webp');--c:var(--summer)"><span>여름</span></div>
+      <div class="s" style="background-image:url('../autumn.webp');--c:var(--autumn)"><span>가을</span></div>
+      <div class="s" style="background-image:url('../winter.webp');--c:var(--winter)"><span>겨울</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 금 알아보기 -->
+<section>
+  <div class="wrap">
+    <div class="sec-title"><h2>금 알아보기</h2></div>
+    <div class="know">
+      <details>
+        <summary><svg viewBox="0 0 24 24"><path d="M3 18l3-6h12l3 6z"/><path d="M7 12l2-5h6l2 5"/></svg>순금 · 18K · 14K 차이</summary>
+        <div class="body"><b>순금(24K)</b>은 금 99.9% 이상, <b>18K</b>는 금 75%, <b>14K</b>는 금 58.5% 입니다.<br>
+        18K · 14K 는 다른 금속을 섞어 단단해서 반지 · 목걸이에 많이 쓰고, 금 함량이 다르기 때문에 매입 값도 다릅니다.</div>
+      </details>
+      <details>
+        <summary><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 21h14"/><path d="M3 7h18"/><path d="M6 7l-3 7a3 3 0 0 0 6 0z"/><path d="M18 7l-3 7a3 3 0 0 0 6 0z"/></svg>금 1돈은 몇 g?</summary>
+        <div class="body"><b>1돈 = 3.75g</b> 입니다.<br>
+        5돈 = 18.75g · 10돈 = 37.5g (1냥) · 시세표는 모두 1돈 기준입니다.</div>
+      </details>
+      <details>
+        <summary><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M8.5 11l1.5 1.5 3-3"/><path d="M8.5 16.5h7"/></svg>금 매입 전 확인 사항</summary>
+        <div class="body">· 본인 확인을 위해 <b>신분증</b>을 가져와 주세요.<br>
+        · 보증서 · 영수증이 있으면 함께 가져오시면 좋습니다.<br>
+        · 큐빅 · 보석 등 금이 아닌 부분은 무게에서 빠집니다.<br>
+        · 금액은 매장에서 감정한 뒤 오늘 시세로 확정됩니다.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 고객센터 -->
+<section id="cs" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-title"><h2>고객센터</h2></div>
+    <div class="cs">
+      <ul>
+        <li><span class="k">주소</span><span class="v">인천광역시 서구 가정로 451<br>1동 101호 (가정동, 벨라미센텀시티)</span></li>
+        <li><span class="k">전화</span><span class="v"><a href="tel:01089499681">010-8949-9681</a></span></li>
+        <li><span class="k">영업시간</span><span class="v">월~금 10:00 — 19:00<br>토 10:00 — 17:00 · 일요일 휴무</span></li>
+        <li><span class="k">카카오</span><span class="v"><a href="http://pf.kakao.com/_xmuxfCX" target="_blank" rel="noopener">사계절 금거래소 채널</a></span></li>
+      </ul>
+      <a class="map" href="https://map.naver.com/p/search/인천광역시%20서구%20가정로%20451%20벨라미센텀시티" target="_blank" rel="noopener"><img src="../map_location.webp" alt="사계절 금거래소 위치"></a>
+    </div>
+    <div class="duo">
+      <a href="http://pf.kakao.com/_xmuxfCX" target="_blank" rel="noopener" class="btn btn-gold"><span class="talk">TALK</span>카카오 채널 안내</a>
+      <a href="https://map.naver.com/p/search/인천광역시%20서구%20가정로%20451%20벨라미센텀시티" target="_blank" rel="noopener" class="btn btn-line">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#E8D08A"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+        우리 매장 위치 확인</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f1">사계절 금거래소</div>
+  대표 김봉락 · 사업자등록번호 862-22-02223<br>
+  © 2026 사계절 금거래소. All rights reserved.
+</footer>
+
+<!-- 떠 있는 단추 (지금 홈페이지와 같음) -->
+<div class="float">
+  <a href="https://instagram.com/four_seasons_gold_" target="_blank" rel="noopener" title="인스타그램" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg></a>
+  <a href="http://pf.kakao.com/_xmuxfCX" target="_blank" rel="noopener" title="카카오 채널" style="background:#FEE500">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.5c0 2.567 1.522 4.83 3.84 6.196-.169.63-.614 2.282-.703 2.637-.112.44.161.435.338.317.139-.093 2.208-1.498 3.101-2.103.46.065.933.1 1.424.1 5.523 0 10-3.477 10-7.647C22 6.477 17.523 3 12 3z"/></svg></a>
+  <a href="tel:01089499681" title="전화하기" style="background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.45)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="#C9A84C"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
+</div>
+
+<script>
+// 시세 날짜 = 장부 「손님 시세」 저장 날짜 (prices.js 의 시세날짜) — 지금 홈페이지와 같은 규칙
+document.addEventListener('DOMContentLoaded',function(){
+  var m=null,has=false;
+  try{m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(시세날짜);}catch(e){}
+  try{has=typeof 골드바_살때==='number';}catch(e){}
+  document.getElementById('price-updated').textContent=m?('UPDATED · '+m[1]+'.'+m[2]+'.'+m[3]):(has?'':'시세를 불러오지 못했습니다');
+});
+</script>
+<script src="../prices.js"></script>
+</body>
+</html>
